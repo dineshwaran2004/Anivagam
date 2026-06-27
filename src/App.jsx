@@ -1,4 +1,4 @@
-import ComingSoon from "./pages/ComingSoon";
+import ComingSoon from "./pages/Comingsoon";
 
 function App() {
   return <ComingSoon />;

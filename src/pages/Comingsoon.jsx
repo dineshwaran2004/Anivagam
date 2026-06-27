@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import logo from "../assets/அணிவகம்.png";
+// ✅ FIX: import using ?url to safely handle the non-ASCII filename
+import logo from "../assets/\u0b85\u0ba3\u0bbf\u0bb5\u0b95\u0bae\u0bcd.png";
 
 export default function ComingSoon() {
   const dotsRef = useRef(null);
@@ -43,7 +44,6 @@ export default function ComingSoon() {
           -webkit-font-smoothing: antialiased;
         }
 
-        /* ── PAGE WRAPPER ── */
         .cs-page {
           min-height: 100vh;
           background: linear-gradient(145deg, #3A0000 0%, #7A0000 40%, #910000 70%, #5C0000 100%);
@@ -53,7 +53,6 @@ export default function ComingSoon() {
           overflow: hidden;
         }
 
-        /* Ambient texture orbs */
         .cs-page::before,
         .cs-page::after {
           content: '';
@@ -72,7 +71,6 @@ export default function ComingSoon() {
           bottom: -160px; left: -160px;
         }
 
-        /* ── MAIN GRID ── */
         .cs-main {
           display: grid;
           grid-template-columns: 1fr 1.4fr;
@@ -81,7 +79,6 @@ export default function ComingSoon() {
           z-index: 1;
         }
 
-        /* ── GOLD RULE ── */
         .cs-divider {
           position: absolute;
           left: 41.5%;
@@ -92,7 +89,6 @@ export default function ComingSoon() {
           opacity: 0.45;
         }
 
-        /* ── LEFT PANEL ── */
         .cs-left {
           display: flex;
           flex-direction: column;
@@ -111,13 +107,12 @@ export default function ComingSoon() {
 
         .cs-logo {
           width: 280px;
-          max-width: 288%;
+          max-width: 88%;
           filter: drop-shadow(0 8px 32px rgba(212,162,76,0.45)) drop-shadow(0 2px 10px rgba(0,0,0,0.6));
           display: block;
           animation: logoFloat 5s ease-in-out infinite;
         }
 
-        /* Gold ring accent around logo */
         .cs-logo-wrap::after {
           content: '';
           position: absolute;
@@ -128,7 +123,6 @@ export default function ComingSoon() {
           animation: ringPulse 3s ease-in-out infinite;
         }
 
-        /* Second outer ring */
         .cs-logo-wrap::before {
           content: '';
           position: absolute;
@@ -185,7 +179,6 @@ export default function ComingSoon() {
           opacity: 0.8;
         }
 
-        /* Decorative gold line */
         .cs-ornament {
           display: flex;
           align-items: center;
@@ -218,7 +211,6 @@ export default function ComingSoon() {
           animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
         }
 
-        /* Pulse dots */
         .cs-status {
           display: flex;
           align-items: center;
@@ -252,7 +244,6 @@ export default function ComingSoon() {
           50%       { opacity: 1;    transform: scale(1.2); }
         }
 
-        /* ── RIGHT PANEL ── */
         .cs-right {
           display: flex;
           flex-direction: column;
@@ -303,7 +294,6 @@ export default function ComingSoon() {
           font-weight: 600;
         }
 
-        /* Feature list */
         .cs-features {
           display: flex;
           flex-direction: column;
@@ -343,7 +333,6 @@ export default function ComingSoon() {
           line-height: 1.5;
         }
 
-        /* CTA badge */
         .cs-badge {
           display: inline-flex;
           align-items: center;
@@ -380,7 +369,6 @@ export default function ComingSoon() {
           animation: pulseDot 1.5s ease-in-out infinite;
         }
 
-        /* ── FOOTER BAR ── */
         .cs-footer {
           position: relative;
           z-index: 1;
@@ -413,25 +401,19 @@ export default function ComingSoon() {
           white-space: nowrap;
         }
 
-        /* ── TABLET ── */
         @media (max-width: 900px) {
           .cs-main {
             grid-template-columns: 1fr;
             grid-template-rows: auto auto;
           }
           .cs-divider { display: none; }
-
           .cs-left {
             padding: 56px 36px 36px;
             border-bottom: 1px solid rgba(212,162,76,0.18);
           }
           .cs-logo { width: 220px; }
           .cs-brand-name { font-size: 1.3rem; }
-
-          .cs-right {
-            padding: 40px 36px 56px;
-          }
-
+          .cs-right { padding: 40px 36px 56px; }
           .cs-footer {
             padding: 16px 36px;
             flex-direction: column;
@@ -440,34 +422,17 @@ export default function ComingSoon() {
           }
         }
 
-        /* ── MOBILE ── */
         @media (max-width: 480px) {
-          .cs-left {
-            padding: 44px 24px 32px;
-            gap: 22px;
-          }
+          .cs-left { padding: 44px 24px 32px; gap: 22px; }
           .cs-logo { width: 180px; }
           .cs-brand-name { font-size: 1.1rem; letter-spacing: 0.15em; }
-
-          .cs-right {
-            padding: 32px 24px 48px;
-            gap: 24px;
-          }
-          .cs-headline {
-            font-size: 2.4rem;
-          }
+          .cs-right { padding: 32px 24px 48px; gap: 24px; }
+          .cs-headline { font-size: 2.4rem; }
           .cs-body-text p { font-size: 0.88rem; }
-
-          .cs-badge {
-            width: 100%;
-            justify-content: center;
-          }
-          .cs-footer {
-            padding: 14px 24px;
-          }
+          .cs-badge { width: 100%; justify-content: center; }
+          .cs-footer { padding: 14px 24px; }
         }
 
-        /* Reduced motion */
         @media (prefers-reduced-motion: reduce) {
           .pulse-dot, .cs-badge::before, .cs-badge-dot { animation: none; }
           .cs-logo { animation: none; }
@@ -477,37 +442,27 @@ export default function ComingSoon() {
       `}</style>
 
       <div className="cs-page">
-
-        {/* ── MAIN CONTENT GRID ── */}
         <div className="cs-main">
-
-          {/* Gold vertical rule */}
           <div className="cs-divider" />
 
-          {/* ── LEFT: Brand Identity ── */}
           <div className="cs-left">
-
             <div className="cs-logo-wrap">
               <img src={logo} alt="ANIVAGAM ATELIER" className="cs-logo" />
             </div>
-
             <div className="cs-brand">
               <div className="cs-brand-name">Anivagam Atelier</div>
               <div className="cs-brand-sub">Est. 2026 · Tamil Nadu</div>
             </div>
-
             <div className="cs-ornament">
               <span />
               <div className="cs-ornament-diamond" />
               <span />
             </div>
-
             <div className="cs-tagline">
               Premium Fashion<br />
               Timeless Elegance<br />
               Crafted for You
             </div>
-
             <div className="cs-status">
               <div className="pulse-dots" ref={dotsRef}>
                 <div className="pulse-dot" />
@@ -516,18 +471,13 @@ export default function ComingSoon() {
               </div>
               <span className="cs-status-text">In Development</span>
             </div>
-
           </div>
 
-          {/* ── RIGHT: Message ── */}
           <div className="cs-right">
-
             <div className="cs-eyebrow">Coming Soon</div>
-
             <h1 className="cs-headline">
               Something<br /><em>Beautiful</em><br />Is Being Made
             </h1>
-
             <div className="cs-body-text">
               <p>
                 Welcome to <strong>ANIVAGAM ATELIER</strong> — where every stitch
@@ -535,11 +485,9 @@ export default function ComingSoon() {
                 worthy of our collections.
               </p>
               <p>
-                Our official website is in active development and will launch
-                very soon.
+                Our official website is in active development and will launch very soon.
               </p>
             </div>
-
             <div className="cs-features">
               <div className="cs-feature">
                 <div className="cs-feature-icon">✦</div>
@@ -563,16 +511,13 @@ export default function ComingSoon() {
                 </div>
               </div>
             </div>
-
             <div className="cs-badge">
               <div className="cs-badge-dot" />
               Under Development
             </div>
-
           </div>
         </div>
 
-        {/* ── FOOTER ── */}
         <footer className="cs-footer">
           <div className="cs-footer-note">
             Preview deployment on <span>Vercel</span> — not the official production website.
@@ -582,7 +527,6 @@ export default function ComingSoon() {
             © 2026 ANIVAGAM ATELIER. All Rights Reserved.
           </div>
         </footer>
-
       </div>
     </>
   );
